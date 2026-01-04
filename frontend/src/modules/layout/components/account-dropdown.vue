@@ -10,9 +10,13 @@
     @hide="isDropdownOpen = false"
   >
     <template #reference>
-      <div
+      <button
         id="accountDropdown"
-        class="cursor-pointer flex w-full h-16 items-center hover:bg-gray-50 account-btn"
+        type="button"
+        aria-haspopup="true"
+        :aria-expanded="isDropdownOpen"
+        aria-label="Account"
+        class="flex w-full h-16 items-center hover:bg-gray-50 account-btn"
         :class="isDropdownOpen ? 'bg-gray-50' : 'bg-white'"
       >
         <div class="flex items-center">
@@ -38,19 +42,24 @@
           v-if="!isCollapsed"
           class="ri-more-2-fill text-gray-300 text-lg"
         />
-      </div>
+      </button>
     </template>
 
     <!-- Popover content -->
-    <div>
-      <div class="popover-item" @click="doEditProfile">
+    <div class="flex flex-col">
+      <button
+        type="button"
+        class="popover-item"
+        @click="doEditProfile"
+      >
         <i
           class="text-base text-gray-400 ri-account-circle-line"
         />
         <span class="text-xs text-gray-900">Profile settings</span>
-      </div>
-      <div
+      </button>
+      <button
         id="logout"
+        type="button"
         class="popover-item"
         @click="doSignout"
       >
@@ -58,7 +67,7 @@
           class="text-base text-gray-400 ri-logout-box-r-line"
         />
         <span class="text-xs text-gray-900">Sign out</span>
-      </div>
+      </button>
     </div>
   </el-popover>
 </template>
